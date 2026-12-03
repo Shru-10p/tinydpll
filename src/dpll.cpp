@@ -54,12 +54,16 @@ bool DPLLSolver::dpll(Formula& clauses) {
         return true;
     }
 
+    const std::vector<int> previous_assignment = assignment;
+
     // Try assigning true
     assignment[var] = 1;
     Formula simplified_true = simplify(clauses, var);
     if (dpll(simplified_true)) {
         return true;
     }
+
+    assignment = previous_assignment;
 
     // Try assigning false
     assignment[var] = 0;
@@ -68,8 +72,7 @@ bool DPLLSolver::dpll(Formula& clauses) {
         return true;
     }
 
-    // Backtrack
-    assignment[var] = -1;
+    assignment = previous_assignment;
     return false;
 }
 

@@ -11,18 +11,6 @@ build/
 dist/
 cmake-build-*/
 
-# Compiled Python files
-__pycache__/
-*.py[cod]
-*$py.class
-*.egg-info/
-.pytest_cache/
-
-# Virtual environments
-venv/
-env/
-.env
-
 # IDE and editor files
 .vscode/
 .idea/
@@ -31,10 +19,6 @@ env/
 *~
 .DS_Store
 *.code-workspace
-
-# Flask
-instance/
-.webassets-cache
 
 # Temporary files
 *.tmp
